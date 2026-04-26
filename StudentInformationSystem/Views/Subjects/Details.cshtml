@@ -1,0 +1,5 @@
+@model StudentInformationSystem.Models.Subject
+@{ ViewData["Title"] = "Subject Details"; }
+<h1>Subject Details</h1>
+<dl class="row"><dt class="col-sm-2">Code</dt><dd class="col-sm-10">@Model.Code</dd><dt class="col-sm-2">Name</dt><dd class="col-sm-10">@Model.Name</dd><dt class="col-sm-2">Instructor</dt><dd class="col-sm-10">@Model.Instructor?.FullName</dd><dt class="col-sm-2">Enrollments</dt><dd class="col-sm-10">@Model.Enrollments.Count</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.SubjectId" class="btn btn-primary">Edit</a> <a asp-action="Index" class="btn btn-secondary">Back</a>

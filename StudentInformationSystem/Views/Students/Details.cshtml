@@ -1,0 +1,14 @@
+@model StudentInformationSystem.Models.Student
+@{ ViewData["Title"] = "Student Details"; }
+<h1>Student Details</h1>
+<dl class="row"><dt class="col-sm-3">Name</dt><dd class="col-sm-9">@Model.FullName</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd><dt class="col-sm-3">Date of Birth</dt><dd class="col-sm-9">@Model.DateOfBirth.ToShortDateString()</dd><dt class="col-sm-3">Course Name</dt><dd class="col-sm-9">@Model.Course?.Name</dd></dl>
+<h3>Enrolled Subjects</h3>
+@if (Model.Enrollments.Any()) {
+<table class="table table-bordered"><thead><tr><th>Subject</th><th>Enrollment Date</th><th>Grade</th></tr></thead><tbody>
+@foreach (var enrollment in Model.Enrollments) {
+<tr><td>@enrollment.Subject?.Name</td><td>@enrollment.EnrollmentDate.ToShortDateString()</td><td>@enrollment.Grade</td></tr>}
+</tbody></table>
+} else {
+<p>No subjects enrolled yet.</p>
+}
+<a asp-action="Edit" asp-route-id="@Model.StudentId" class="btn btn-primary">Edit</a> <a asp-action="Index" class="btn btn-secondary">Back</a>
