@@ -1,0 +1,8 @@
+@model IEnumerable<StudentInformationSystem.Models.Student>
+@{ ViewData["Title"] = "Students"; }
+<h1>Students</h1>
+<p><a asp-action="Create" class="btn btn-primary">Create New</a></p>
+<table class="table table-striped"><thead><tr><th>Name</th><th>Email</th><th>Date of Birth</th><th>Course Name</th><th></th></tr></thead><tbody>
+@foreach (var item in Model) {
+<tr><td>@item.FullName</td><td>@item.Email</td><td>@item.DateOfBirth.ToShortDateString()</td><td>@item.Course?.Name</td><td><a asp-action="Edit" asp-route-id="@item.StudentId">Edit</a> | <a asp-action="Details" asp-route-id="@item.StudentId">Details</a> | <a asp-action="Delete" asp-route-id="@item.StudentId">Delete</a></td></tr>}
+</tbody></table>
